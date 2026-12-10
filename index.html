@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phong Nha - Kẻ Bàng | Vương Quốc Hang Động - Di Sản Thiên Nhiên Thế Giới</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Config for Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#041f18',
+                            900: '#062c22',
+                            800: '#0b4234',
+                            700: '#115e4b',
+                            600: '#167a61',
+                        },
+                        amberGold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        },
+                        cream: {
+                            50: '#fdfcf8',
+                            100: '#f7f4eb',
+                            200: '#ece5d3',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn và hiệu ứng mượt mà */
+        body {
+            background-color: #fdfcf8;
+            color: #1c2522;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(4, 31, 24, 0.55) 0%, rgba(4, 31, 24, 0.35) 50%, rgba(4, 31, 24, 0.9) 100%);
+        }
+
+        .glass-nav {
+            background: rgba(6, 44, 34, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-zoom:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        /* Ẩn thanh cuộn ngang cho danh sách video trên mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest-800 selection:text-amberGold-400">
+
+    <!-- 1. HEADER & THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8 text-white">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amberGold-500/20 border border-amberGold-400/50 flex items-center justify-center text-amberGold-400 group-hover:bg-amberGold-500 group-hover:text-forest-950 transition-all duration-300">
+                    <i class="fa-solid fa-mountain-sun text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-serif font-bold text-lg sm:text-xl tracking-wide block leading-none text-cream-50">PHONG NHA</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-amberGold-400 font-medium">Kẻ Bàng Heritage</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                <a href="#gioi-thieu" class="hover:text-amberGold-400 transition-colors">Giới thiệu</a>
+                <a href="#diem-den" class="hover:text-amberGold-400 transition-colors">Điểm đến nổi bật</a>
+                <a href="#video-showcase" class="hover:text-amberGold-400 transition-colors">Thước phim kỳ vĩ</a>
+                <a href="#thu-vien-anh" class="hover:text-amberGold-400 transition-colors">Thư viện ảnh</a>
+                <a href="#cam-nang" class="hover:text-amberGold-400 transition-colors">Cẩm nang du lịch</a>
+            </nav>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#dat-tour" class="hidden sm:inline-flex items-center gap-2 bg-amberGold-500 hover:bg-amberGold-600 text-forest-950 font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-amberGold-500/20 transition-all duration-300 transform hover:-translate-y-0.5">
+                    <span>Đặt tour ngay</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 bg-forest-900/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl">
+            <nav class="flex flex-col space-y-3 text-base font-medium">
+                <a href="#gioi-thieu" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amberGold-400 transition">Giới thiệu</a>
+                <a href="#diem-den" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amberGold-400 transition">Điểm đến nổi bật</a>
+                <a href="#video-showcase" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amberGold-400 transition">Thư viện Video</a>
+                <a href="#thu-vien-anh" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amberGold-400 transition">Thư viện Hình ảnh</a>
+                <a href="#cam-nang" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amberGold-400 transition">Cẩm nang du lịch</a>
+                <div class="pt-2 border-t border-white/10">
+                    <a href="#dat-tour" class="mobile-link flex items-center justify-center gap-2 w-full bg-amberGold-500 text-forest-950 font-bold py-3 rounded-xl">
+                        <span>Đặt tour khám phá</span>
+                        <i class="fa-solid fa-compass"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-forest-950">
+        <!-- Background Image từ Unsplash -->
+        <img 
+            src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=2070&q=85" 
+            onerror="this.src='https://placehold.co/1920x1080/062c22/fbbf24?text=Phong+Nha+-+Ke+Bang'"
+            alt="Thiên nhiên kỳ vĩ núi đá vôi và sông nước nhiệt đới Phong Nha - Kẻ Bàng" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite]"
+        >
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 text-center text-white pt-24 pb-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amberGold-400/40 text-amberGold-400 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                <i class="fa-solid fa-award"></i>
+                <span>Di sản Thiên nhiên Thế giới UNESCO • Quảng Bình, Việt Nam</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-tight tracking-tight mb-6 text-cream-50 drop-shadow-lg">
+                Phong Nha - Kẻ Bàng:<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberGold-400 via-yellow-200 to-amberGold-500 italic">
+                    Vương Quốc Hang Động
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-cream-100/90 font-light leading-relaxed mb-10">
+                Bước vào thế giới ngầm kỳ bí hơn 400 triệu năm tuổi, nơi những dòng sông ngầm xanh ngọc bích uốn lượn dưới tán rừng nguyên sinh đại ngàn và những kỳ quan hang động lớn nhất hành tinh.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#diem-den" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-amberGold-500 hover:bg-amberGold-600 text-forest-950 font-bold px-8 py-4 rounded-full text-base shadow-xl shadow-amberGold-500/25 transition-all duration-300 transform hover:-translate-y-1">
+                    <span>Khám phá ngay</span>
+                    <i class="fa-solid fa-compass text-lg"></i>
+                </a>
+                <a href="#video-showcase" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-medium px-8 py-4 rounded-full text-base transition-all duration-300">
+                    <span class="w-8 h-8 rounded-full bg-amberGold-400 text-forest-950 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-play ml-0.5"></i>
+                    </span>
+                    <span>Xem thước phim thực tế</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <a href="#gioi-thieu" aria-label="Cuộn xuống" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 hover:text-amberGold-400 flex flex-col items-center gap-2 text-xs tracking-widest uppercase transition animate-bounce">
+            <span>Cuộn xuống</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- 3. PHẦN GIỚI THIỆU TỔNG QUAN (ABOUT) -->
+    <section id="gioi-thieu" class="py-20 sm:py-28 px-4 sm:px-8 bg-cream-50 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Image Collage -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/0b4234/fdfcf8?text=Kham+Pha+Hang+Dong'"
+                            alt="Thám hiểm hang động tại Vườn quốc gia Phong Nha - Kẻ Bàng" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-white flex items-center justify-between">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-amberGold-400 font-semibold">Vị trí địa lý</p>
+                                <p class="text-sm sm:text-base font-medium">Bố Trạch & Minh Hóa, Quảng Bình</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-forest-900/80 backdrop-blur text-xs border border-white/20">
+                                Diện tích: 123.326 ha
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge Card -->
+                    <div class="hidden sm:flex items-center gap-4 bg-forest-900 text-cream-50 p-5 rounded-2xl shadow-xl border border-amberGold-500/30 absolute -bottom-8 -right-6 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-amberGold-500/20 text-amberGold-400 flex items-center justify-center shrink-0 text-2xl">
+                            <i class="fa-solid fa-earth-asia"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-base text-amberGold-400">Kỳ quan địa chất</p>
+                            <p class="text-xs text-cream-100/80 leading-relaxed">Hệ thống núi đá vôi Karst cổ nhất khu vực châu Á.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-forest-700 font-semibold text-sm uppercase tracking-wider">
+                        <span class="w-8 h-[2px] bg-amberGold-500"></span>
+                        <span>Di sản kép của nhân loại</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 leading-tight">
+                        Tuyệt tác kiến tạo từ lòng đất & đại ngàn Trường Sơn
+                    </h2>
+
+                    <p class="text-gray-700 text-base sm:text-lg leading-relaxed">
+                        Nằm ở phía Bắc dãy Trường Sơn hùng vĩ thuộc tỉnh Quảng Bình, <strong class="text-forest-900">Vườn quốc gia Phong Nha - Kẻ Bàng</strong> là báu vật thiên nhiên vô giá của Việt Nam. Nơi đây sở hữu cấu trúc địa chất phức tạp được hình thành từ kỷ Paleozoic cách đây hơn 400 triệu năm, tạo nên mạng lưới sông ngầm và hang động kỳ vĩ bậc nhất thế giới.
+                    </p>
+
+                    <p class="text-gray-600 text-base leading-relaxed">
+                        Không chỉ gây choáng ngợp bởi những khối thạch nhũ lộng lẫy như cung điện trong lòng núi, Phong Nha - Kẻ Bàng còn là "ngôi nhà chung" của hệ sinh thái rừng nhiệt đới nguyên sinh trên núi đá vôi với hàng nghìn loài động, thực vật quý hiếm nằm trong Sách Đỏ.
+                    </p>
+
+                    <!-- 3 Thẻ thống kê nổi bật -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm hover:border-amberGold-500 transition-colors">
+                            <div class="text-amberGold-600 text-2xl mb-1">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">2 Lần</div>
+                            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">UNESCO công nhận Di sản Thế giới (2003 & 2015)</div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm hover:border-amberGold-500 transition-colors">
+                            <div class="text-amberGold-600 text-2xl mb-1">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">&gt;400 Triệu</div>
+                            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Năm tuổi địa chất Karst cổ nhất châu Á</div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm hover:border-amberGold-500 transition-colors">
+                            <div class="text-amberGold-600 text-2xl mb-1">
+                                <i class="fa-solid fa-dungeon"></i>
+                            </div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">&gt;300 Hang</div>
+                            <div class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Hệ thống hang động lớn nhỏ đầy bí ẩn</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PHẦN ĐIỂM ĐẾN NỔI BẬT (ATTRACTIONS) -->
+    <section id="diem-den" class="py-20 sm:py-28 px-4 sm:px-8 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-4 py-1 rounded-full bg-forest-900/10 text-forest-800 text-xs font-bold uppercase tracking-widest mb-3">
+                    Hành trình khám phá
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 mb-4">
+                    Những Kỳ Quan Không Thể Bỏ Lỡ
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg">
+                    Từ những chuyến thám hiểm mạo hiểm xuyên hang động lớn nhất thế giới đến trải nghiệm thư giãn giữa dòng suối ngọc bích trong lành.
+                </p>
+            </div>
+
+            <!-- Attractions Grid -->
+            <div id="attractions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Các thẻ địa danh sẽ được render tự động bằng JS để đồng bộ dữ liệu với Modal -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PHẦN VIDEO GIỚI THIỆU (VIDEO SHOWCASE) -->
+    <section id="video-showcase" class="py-20 sm:py-28 px-4 sm:px-8 bg-forest-950 text-cream-50 relative overflow-hidden">
+        <!-- Decorative glow -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-forest-700/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-amberGold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-amberGold-400 font-semibold text-xs sm:text-sm uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Trải nghiệm thị giác sống động</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+                        Thước Phim Về Vương Quốc Hang Động
+                    </h2>
+                </div>
+                <p class="text-cream-100/75 max-w-md text-sm sm:text-base">
+                    Chọn các phân cảnh bên dưới để chiêm ngưỡng vẻ đẹp huyền bí của hang động, dòng sông ngầm và đại ngàn Phong Nha - Kẻ Bàng.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Main HTML5 Video Player -->
+                <div class="lg:col-span-8 bg-forest-900/80 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+                    <div class="relative aspect-video bg-black group">
+                        <video 
+                            id="main-video-player" 
+                            class="w-full h-full object-cover" 
+                            controls 
+                            playsinline 
+                            muted 
+                            loop
+                            poster="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80"
+                        >
+                            <source id="video-source" src="https://assets.mixkit.co/videos/preview/mixkit-sunlight-entering-a-dark-cave-41614-large.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ thẻ video HTML5.
+                        </video>
+                    </div>
+                    <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="video-badge" class="px-2.5 py-0.5 rounded-md bg-amberGold-500/20 text-amberGold-400 text-xs font-semibold">
+                                    Kỳ quan Hang động
+                                </span>
+                                <span id="video-duration" class="text-xs text-cream-100/60">
+                                    <i class="fa-regular fa-clock mr-1"></i>HD 1080p
+                                </span>
+                            </div>
+                            <h3 id="video-title" class="font-serif text-xl sm:text-2xl font-bold text-white">
+                                Ánh nắng xuyên qua vòm hang động nguyên sinh
+                            </h3>
+                            <p id="video-desc" class="text-sm text-cream-100/75 mt-1">
+                                Khoảnh khắc tia nắng mặt trời rọi xuống lòng hang sâu thẳm, tạo nên khung cảnh huyền ảo như chốn bồng lai tiên cảnh.
+                            </p>
+                        </div>
+                        <button id="toggle-play-btn" class="shrink-0 inline-flex items-center justify-center gap-2 bg-amberGold-500 hover:bg-amberGold-600 text-forest-950 font-bold px-5 py-3 rounded-xl text-sm transition">
+                            <i id="play-btn-icon" class="fa-solid fa-play"></i>
+                            <span id="play-btn-text">Phát Video</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Playlist Sidebar -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="font-serif text-lg font-semibold text-amberGold-400 flex items-center gap-2 px-1">
+                        <i class="fa-solid fa-list-ul text-sm"></i>
+                        <span>Danh sách thước phim khám phá</span>
+                    </h4>
+
+                    <div id="video-playlist" class="space-y-3">
+                        <!-- Playlist items rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PHẦN THƯ VIỆN HÌNH ẢNH (PHOTO GALLERY + LIGHTBOX) -->
+    <section id="thu-vien-anh" class="py-20 sm:py-28 px-4 sm:px-8 bg-cream-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-amberGold-500/15 text-amberGold-600 text-xs font-bold uppercase tracking-widest mb-3">
+                    Góc nhìn nghệ thuật
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-950 mb-4">
+                    Thư Viện Hình Ảnh Di Sản
+                </h2>
+                <p class="text-gray-600 text-base">
+                    Nhấp vào từng bức ảnh để chiêm ngưỡng toàn cảnh vẻ đẹp kỳ vĩ của thạch nhũ, sông suối và núi rừng Phong Nha - Kẻ Bàng.
+                </p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="gallery-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-forest-900 text-white shadow-md transition-all">
+                    Tất cả (8)
+                </button>
+                <button data-filter="cave" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-forest-900 border border-cream-200 hover:border-forest-800 transition-all">
+                    Hang động & Thạch nhũ
+                </button>
+                <button data-filter="river" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-forest-900 border border-cream-200 hover:border-forest-800 transition-all">
+                    Sông & Suối ngọc
+                </button>
+                <button data-filter="forest" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-forest-900 border border-cream-200 hover:border-forest-800 transition-all">
+                    Rừng nguyên sinh
+                </button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Gallery items populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PHẦN CẨM NANG & ĐẶT TOUR (TRAVEL GUIDE & BOOKING) -->
+    <section id="cam-nang" class="py-20 sm:py-28 px-4 sm:px-8 bg-cream-100 border-t border-cream-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Cột trái: Cẩm nang du lịch & Lịch trình gợi ý -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-forest-700 font-semibold text-xs sm:text-sm uppercase tracking-widest mb-2">
+                            <span class="w-8 h-[2px] bg-amberGold-500"></span>
+                            <span>Cẩm nang du lịch</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950 mb-4">
+                            Lên Kế Hoạch Cho Chuyến Đi Hoàn Hảo
+                        </h2>
+                        <p class="text-gray-600 text-base">
+                            Chuẩn bị hành trang và lựa chọn thời điểm lý tưởng nhất để tận hưởng trọn vẹn vẻ đẹp của vùng đất di sản Quảng Bình.
+                        </p>
+                    </div>
+
+                    <!-- Thời điểm lý tưởng (Mùa khô vs Mùa mưa) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-amberGold-500 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-amberGold-500/15 text-amberGold-600 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-sun"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif font-bold text-lg text-forest-950">Mùa Khô (Tháng 3 – Tháng 8)</h3>
+                                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Thời điểm vàng</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Trời nắng đẹp, ít mưa, nước sông Son và suối Nước Moọc xanh trong vắt. Lý tưởng nhất để đi thuyền vào động, chèo kayak, đu zipline và trekking xuyên rừng.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-forest-700 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-forest-700/15 text-forest-800 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-cloud-rain"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif font-bold text-lg text-forest-950">Mùa Mưa (Tháng 9 – Tháng 2)</h3>
+                                    <span class="text-xs font-semibold text-amberGold-600 bg-amberGold-50 px-2 py-0.5 rounded">Lưu ý thời tiết</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Khí hậu mát mẻ, cảnh sắc núi rừng mờ sương huyền ảo. Một số hang động sông ngầm có thể tạm đóng cửa khi nước dâng cao, thích hợp tham quan Động Thiên Đường.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Gợi ý lịch trình 3 ngày 2 đêm -->
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-cream-200 shadow-sm">
+                        <h3 class="font-serif text-2xl font-bold text-forest-950 mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-route text-amberGold-500"></i>
+                            <span>Gợi ý lịch trình 3 Ngày 2 Đêm tiêu biểu</span>
+                        </h3>
+
+                        <div class="space-y-6 relative before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-[2px] before:bg-cream-200">
+                            <!-- Ngày 1 -->
+                            <div class="relative pl-10">
+                                <span class="absolute left-0 top-1 w-8 h-8 rounded-full bg-forest-900 text-amberGold-400 font-bold text-xs flex items-center justify-center shadow">N1</span>
+                                <h4 class="font-bold text-forest-900 text-base">Ngày 1: Đồng Hới – Động Phong Nha – Làng quê Bố Trạch</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Ngồi thuyền rồng ngược dòng sông Son thơ mộng khám phá Động Phong Nha với hệ thống sông ngầm dài nhất. Chiều đạp xe ngắm hoàng hôn trên cánh đồng lúa và núi đá vôi yên bình.
+                                </p>
+                            </div>
+
+                            <!-- Ngày 2 -->
+                            <div class="relative pl-10">
+                                <span class="absolute left-0 top-1 w-8 h-8 rounded-full bg-forest-900 text-amberGold-400 font-bold text-xs flex items-center justify-center shadow">N2</span>
+                                <h4 class="font-bold text-forest-900 text-base">Ngày 2: Động Thiên Đường – Sông Chày Hang Tối</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Buổi sáng chiêm ngưỡng "Hoàng cung trong lòng đất" Động Thiên Đường. Buổi chiều bùng nổ năng lượng với Zipline qua sông Chày, chèo Kayak và tắm bùn khoáng tự nhiên trong Hang Tối.
+                                </p>
+                            </div>
+
+                            <!-- Ngày 3 -->
+                            <div class="relative pl-10">
+                                <span class="absolute left-0 top-1 w-8 h-8 rounded-full bg-amberGold-500 text-forest-950 font-bold text-xs flex items-center justify-center shadow">N3</span>
+                                <h4 class="font-bold text-forest-900 text-base">Ngày 3: Suối Nước Moọc – Thưởng thức đặc sản địa phương</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Dạo bước trên cầu tre xuyên rừng nguyên sinh, ngâm mình dưới làn nước suối mát lạnh 20°C tại Suối Nước Moọc và thưởng thức gà nướng chấm muối cheo trứ danh trước khi kết thúc hành trình.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Form Đăng ký tư vấn Tour -->
+                <div id="dat-tour" class="lg:col-span-5">
+                    <div class="bg-forest-900 text-cream-50 p-7 sm:p-9 rounded-3xl shadow-2xl border border-amberGold-500/30 sticky top-24">
+                        <div class="mb-6">
+                            <span class="text-xs font-bold uppercase tracking-widest text-amberGold-400">Thiết kế hành trình riêng</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Đăng Ký Tư Vấn Tour</h3>
+                            <p class="text-sm text-cream-100/75 mt-2">
+                                Để lại thông tin bên dưới, chuyên gia bản địa Phong Nha sẽ liên hệ tư vấn lịch trình và báo giá ưu đãi trong vòng 30 phút.
+                            </p>
+                        </div>
+
+                        <form id="booking-form" class="space-y-4">
+                            <div>
+                                <label for="fullname" class="block text-xs font-medium uppercase tracking-wider text-cream-100/80 mb-1.5">Họ và tên *</label>
+                                <input type="text" id="fullname" required placeholder="Nguyễn Văn An" class="w-full px-4 py-3 rounded-xl bg-forest-950/70 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amberGold-400 transition">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="phone" class="block text-xs font-medium uppercase tracking-wider text-cream-100/80 mb-1.5">Số điện thoại / Zalo *</label>
+                                    <input type="tel" id="phone" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl bg-forest-950/70 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amberGold-400 transition">
+                                </div>
+                                <div>
+                                    <label for="guests" class="block text-xs font-medium uppercase tracking-wider text-cream-100/80 mb-1.5">Số lượng khách</label>
+                                    <select id="guests" class="w-full px-4 py-3 rounded-xl bg-forest-950/70 border border-white/15 text-white focus:outline-none focus:border-amberGold-400 transition">
+                                        <option value="1-2 người">1 - 2 người (Cặp đôi / Cá nhân)</option>
+                                        <option value="3-5 người" selected>3 - 5 người (Gia đình nhỏ)</option>
+                                        <option value="6-10 người">6 - 10 người (Nhóm bạn)</option>
+                                        <option value="Trên 10 người">Đoàn trên 10 người</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="tour-type" class="block text-xs font-medium uppercase tracking-wider text-cream-100/80 mb-1.5">Hành trình quan tâm</label>
+                                    <select id="tour-type" class="w-full px-4 py-3 rounded-xl bg-forest-950/70 border border-white/15 text-white focus:outline-none focus:border-amberGold-400 transition">
+                                        <option value="Khám phá Di sản 3N2Đ">Tour Di Sản 3 Ngày 2 Đêm</option>
+                                        <option value="Động Phong Nha - Thiên Đường">Động Phong Nha & Thiên Đường (1 ngày)</option>
+                                        <option value="Sông Chày - Hang Tối - Nước Moọc">Sông Chày - Hang Tối & Nước Moọc</option>
+                                        <option value="Thám hiểm Hang Sơn Đoòng / Hang Én">Thám hiểm mạo hiểm (Sơn Đoòng / Hang Én)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="travel-date" class="block text-xs font-medium uppercase tracking-wider text-cream-100/80 mb-1.5">Ngày dự kiến khởi hành</label>
+                                    <input type="date" id="travel-date" class="w-full px-4 py-3 rounded-xl bg-forest-950/70 border border-white/15 text-white focus:outline-none focus:border-amberGold-400 transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="notes" class="block text-xs font-medium uppercase tracking-wider text-cream-100/80 mb-1.5">Yêu cầu đặc biệt (Tùy chọn)</label>
+                                <textarea id="notes" rows="2" placeholder="Ví dụ: Cần đón tại sân bay Đồng Hới, ưu tiên homestay view sông..." class="w-full px-4 py-3 rounded-xl bg-forest-950/70 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amberGold-400 transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-amberGold-500 hover:bg-amberGold-600 text-forest-950 font-bold py-4 rounded-xl text-base shadow-lg shadow-amberGold-500/20 transition-all duration-300 flex items-center justify-center gap-2 mt-2">
+                                <span>Gửi yêu cầu tư vấn miễn phí</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+
+                        <!-- Thông báo xác nhận khi gửi thành công (Thay thế alert) -->
+                        <div id="booking-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-900/80 border border-emerald-400/50 text-cream-50">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-400 text-forest-950 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-amberGold-400 text-sm">Đăng ký tư vấn thành công!</h4>
+                                    <p id="booking-success-msg" class="text-xs text-cream-100/90 mt-1 leading-relaxed">
+                                        Cảm ơn bạn đã quan tâm đến Phong Nha - Kẻ Bàng. Đội ngũ tư vấn sẽ liên hệ với bạn sớm nhất!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-forest-950 text-cream-100/80 pt-16 pb-10 px-4 sm:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amberGold-500/20 border border-amberGold-400/40 flex items-center justify-center text-amberGold-400">
+                            <i class="fa-solid fa-mountain-sun text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-lg text-white block leading-none">PHONG NHA</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-amberGold-400">Kẻ Bàng Heritage</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-cream-100/70">
+                        Cổng thông tin giới thiệu & kết nối trải nghiệm du lịch sinh thái bền vững tại Di sản Thiên nhiên Thế giới Vườn quốc gia Phong Nha - Kẻ Bàng.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 hover:bg-amberGold-500 hover:text-forest-950 flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-amberGold-500 hover:text-forest-950 flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" aria-label="Youtube" class="w-9 h-9 rounded-full bg-white/5 hover:bg-amberGold-500 hover:text-forest-950 flex items-center justify-center transition">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-white font-bold text-lg mb-4">Khám phá nhanh</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#gioi-thieu" class="hover:text-amberGold-400 transition">Tổng quan Di sản UNESCO</a></li>
+                        <li><a href="#diem-den" class="hover:text-amberGold-400 transition">Danh thắng & Hang động</a></li>
+                        <li><a href="#video-showcase" class="hover:text-amberGold-400 transition">Thư viện Video thực tế</a></li>
+                        <li><a href="#thu-vien-anh" class="hover:text-amberGold-400 transition">Bộ sưu tập Hình ảnh</a></li>
+                        <li><a href="#cam-nang" class="hover:text-amberGold-400 transition">Kinh nghiệm & Lịch trình</a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Destinations -->
+                <div>
+                    <h4 class="font-serif text-white font-bold text-lg mb-4">Điểm đến tiêu biểu</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#diem-den" class="hover:text-amberGold-400 transition">Hang Sơn Đoòng</a></li>
+                        <li><a href="#diem-den" class="hover:text-amberGold-400 transition">Động Phong Nha</a></li>
+                        <li><a href="#diem-den" class="hover:text-amberGold-400 transition">Động Thiên Đường</a></li>
+                        <li><a href="#diem-den" class="hover:text-amberGold-400 transition">Sông Chày - Hang Tối</a></li>
+                        <li><a href="#diem-den" class="hover:text-amberGold-400 transition">Suối Nước Moọc</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-serif text-white font-bold text-lg mb-4">Thông tin liên hệ</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-amberGold-400 mt-1"></i>
+                            <span>Thị trấn Phong Nha, Huyện Bố Trạch, Tỉnh Quảng Bình, Việt Nam</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-amberGold-400"></i>
+                            <span>+84 (0232) 3677 021</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-amberGold-400"></i>
+                            <span>dulich@phongnhakebang.vn</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-amberGold-400"></i>
+                            <span>Mở cửa đón khách: 07:30 – 16:30 hàng ngày</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-100/50 gap-4">
+                <p>&copy; 2026 Khám Phá Phong Nha - Kẻ Bàng. Bảo tồn thiên nhiên & Phát triển du lịch bền vững.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-amberGold-400 transition">Quy định tham quan</a>
+                    <a href="#" class="hover:text-amberGold-400 transition">Bảo vệ môi trường</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL CHI TIẾT ĐIỂM ĐẾN (ATTRACTION MODAL) -->
+    <div id="attraction-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-forest-950/85 backdrop-blur-md">
+        <div class="bg-cream-50 text-gray-800 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-amberGold-500/30 max-h-[90vh] flex flex-col">
+            <!-- Modal Image Header -->
+            <div class="relative h-60 sm:h-72 shrink-0">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/30 to-transparent"></div>
+                <button id="close-modal-btn" aria-label="Đóng cửa sổ" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-forest-950/70 hover:bg-amberGold-500 text-white hover:text-forest-950 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-5 left-6 right-6 text-white">
+                    <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-amberGold-500 text-forest-950 text-xs font-bold uppercase tracking-wider mb-2"></span>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold"></h3>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-cream-100 p-4 rounded-2xl border border-cream-200 text-xs sm:text-sm">
+                    <div>
+                        <span class="text-gray-500 block">Cấp độ trải nghiệm</span>
+                        <strong id="modal-level" class="text-forest-900 font-semibold"></strong>
+                    </div>
+                    <div>
+                        <span class="text-gray-500 block">Thời lượng tham quan</span>
+                        <strong id="modal-duration" class="text-forest-900 font-semibold"></strong>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-gray-500 block">Điểm nhấn đặc trưng</span>
+                        <strong id="modal-highlight" class="text-amberGold-600 font-semibold"></strong>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif font-bold text-lg text-forest-950 mb-2">Giới thiệu chi tiết</h4>
+                    <p id="modal-desc" class="text-gray-700 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif font-bold text-lg text-forest-950 mb-2">Hoạt động trải nghiệm</h4>
+                    <ul id="modal-activities" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+                        <!-- Activities injected via JS -->
+                    </ul>
+                </div>
+
+                <div class="pt-4 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <span class="text-xs text-gray-500 italic">* Khuyến nghị đặt trước vé hoặc tour vào mùa cao điểm du lịch.</span>
+                    <a href="#dat-tour" id="modal-book-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-amberGold-400 font-semibold px-6 py-3 rounded-xl text-sm transition">
+                        <span>Đặt tour đến điểm này</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX PHÓNG TO ẢNH (PHOTO GALLERY LIGHTBOX) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-md">
+        <button id="close-lightbox-btn" aria-label="Đóng ảnh" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-amberGold-500 text-white hover:text-forest-950 flex items-center justify-center transition z-10">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+
+        <button id="prev-img-btn" aria-label="Ảnh trước" class="absolute left-3 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition z-10">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <div class="mt-4 text-center text-white px-4">
+                <h4 id="lightbox-title" class="font-serif text-lg sm:text-xl font-bold text-amberGold-400"></h4>
+                <p id="lightbox-caption" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
+            </div>
+        </div>
+
+        <button id="next-img-btn" aria-label="Ảnh tiếp theo" class="absolute right-3 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition z-10">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. DỮ LIỆU ĐIỂM ĐẾN NỔI BẬT
+            const attractionsData = [
+                {
+                    id: 'son-doong',
+                    name: 'Hang Sơn Đoòng',
+                    tag: 'Hang động lớn nhất thế giới',
+                    shortDesc: 'Kỳ quan vĩ đại nhất hành tinh với hệ sinh thái rừng nguyên sinh, sông ngầm và hệ thống thời tiết riêng biệt nằm sâu trong lòng đất.',
+                    fullDesc: 'Hang Sơn Đoòng được hình thành khoảng 2–5 triệu năm trước, sở hữu kích thước khổng lồ đủ sức chứa cả một khu phố 40 tầng của New York. Bên trong hang có hai "hố sụt" khổng lồ cho phép ánh nắng chiếu rọi, nuôi dưỡng cả một khu rừng nhiệt đới xanh tốt mang tên Vườn Địa Đàng cùng những cột măng đá cao tới 80m.',
+                    level: 'Thám hiểm chuyên sâu',
+                    duration: '4 Ngày 3 Đêm',
+                    highlight: 'Thể tích 38,5 triệu m³',
+                    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+                    activities: [
+                        'Băng rừng nguyên sinh và vượt qua Hang Én',
+                        'Chinh phục "Bức tường Việt Nam" cao 90m',
+                        'Cắm trại bên hố sụt ngắm dải Ngân Hà',
+                        'Chiêm ngưỡng ngọc động khổng lồ độc nhất'
+                    ]
+                },
+                {
+                    id: 'dong-phong-nha',
+                    name: 'Động Phong Nha',
+                    tag: 'Kỳ quan đệ nhất động',
+                    shortDesc: 'Nổi tiếng với dòng sông ngầm dài nhất thế giới, bãi cát đá ngầm kỳ ảo và những khối thạch nhũ mang hình dáng huyền thoại.',
+                    fullDesc: 'Động Phong Nha dài gần 8km, là biểu tượng gắn liền với tên tuổi của Vườn quốc gia. Du khách sẽ ngồi thuyền truyền thống xuôi theo dòng sông Son xanh biếc tiến thẳng vào cửa hang mát lạnh, nơi nhiệt độ luôn duy trì ở mức 18–20°C quanh năm.',
+                    level: 'Nhẹ nhàng – Mọi lứa tuổi',
+                    duration: '3 – 4 Giờ',
+                    highlight: 'Sông ngầm dài 13,9 km',
+                    image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1000&q=80',
+                    activities: [
+                        'Du thuyền trên dòng sông Son thơ mộng',
+                        'Khám phá hang Bi Ký, hang Tiên & hang Cung Đình',
+                        'Chiêm ngưỡng thạch nhũ phát sáng tự nhiên',
+                        'Chèo kayak xuyên lòng hang (tuyến khám phá)'
+                    ]
+                },
+                {
+                    id: 'dong-thien-duong',
+                    name: 'Động Thiên Đường',
+                    tag: 'Hoàng cung trong lòng đất',
+                    shortDesc: 'Hang khô dài nhất châu Á với hệ thống cầu gỗ dài 1km dẫn lối qua những cung điện thạch nhũ tráng lệ và tinh xảo bậc nhất.',
+                    fullDesc: 'Được Hiệp hội Hang động Hoàng gia Anh đánh giá là một trong những hang động kỳ vĩ và lộng lẫy nhất mà họ từng khảo sát. Động Thiên Đường có chiều dài lên tới 31,4km với cấu trúc vòm hang cao vút và hệ thống thạch nhũ đa dạng tựa như các công trình điêu khắc nghệ thuật.',
+                    level: 'Nhẹ nhàng – Gia đình',
+                    duration: '2.5 – 3 Giờ',
+                    highlight: 'Hang khô dài 31,4 km',
+                    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80',
+                    activities: [
+                        'Dạo bước trên cầu gỗ dài nhất châu Á trong hang',
+                        'Ngắm Tháp Liên Hoa, Quần Tiên Hội Tụ, Nhà Rông',
+                        'Đi xe điện xuyên tán rừng nguyên sinh',
+                        'Trải nghiệm tuyến 7km khám phá giếng trời'
+                    ]
+                },
+                {
+                    id: 'song-chay-hang-toi',
+                    name: 'Sông Chày - Hang Tối',
+                    tag: 'Thiên đường thể thao mạo hiểm',
+                    shortDesc: 'Bùng nổ cảm xúc với đường trượt Zipline qua dòng sông xanh ngọc bích, chèo thuyền Kayak và tắm bùn khoáng nguyên chất trong hang.',
+                    fullDesc: 'Nơi giao thoa tuyệt mỹ giữa dòng sông Chày màu xanh ngọc bích kỳ lạ và Hang Tối nguyên sơ chưa có hệ thống đèn chiếu sáng nhân tạo. Du khách sẽ được trang bị đèn pin đội đầu để tự mình khám phá lòng hang và trải nghiệm tắm bùn tự nhiên độc đáo.',
+                    level: 'Vận động & Mạo hiểm',
+                    duration: 'Nửa ngày (4 Giờ)',
+                    highlight: 'Zipline & Tắm bùn hang động',
+                    image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80',
+                    activities: [
+                        'Đu dây Zipline 400m bay qua dòng sông Chày',
+                        'Thám hiểm Hang Tối bằng đèn pin đội đầu',
+                        'Thư giãn tắm bùn khoáng thiên nhiên giữa lòng núi',
+                        'Chèo thuyền Kayak và chơi các trò chơi dưới nước'
+                    ]
+                },
+                {
+                    id: 'suoi-nuoc-mooc',
+                    name: 'Suối Nước Moọc',
+                    tag: 'Ốc đảo xanh mát giữa đại ngàn',
+                    shortDesc: 'Dòng suối bí ẩn phun trào từ lòng núi đá vôi với nhiệt độ mát lạnh 20°C quanh năm, bao quanh bởi thảm thực vật rừng nhiệt đới.',
+                    fullDesc: 'Suối Nước Moọc là điểm dừng chân thư giãn lý tưởng giữa thiên nhiên hoang sơ. Những dòng nước ngầm trong vắt như pha lê len lỏi dưới tán cây cổ thụ rợp bóng mát, điểm xuyết sắc hoa vàng anh rực rỡ mỗi độ tháng 3, tháng 4.',
+                    level: 'Thư giãn – Nghỉ dưỡng',
+                    duration: '3 – 4 Giờ',
+                    highlight: 'Nước suối 20°C quanh năm',
+                    image: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1000&q=80',
+                    activities: [
+                        'Đi bộ trên hệ thống cầu tre xuyên rừng',
+                        'Bơi lội, nhảy cầu ùm và chèo thuyền Kayak',
+                        'Check-in mùa hoa vàng anh bên suối',
+                        'Thưởng thức mẹt gà nướng muối cheo tại chòi lá'
+                    ]
+                }
+            ];
+
+            // Render thẻ Điểm đến nổi bật
+            const attractionsGrid = document.getElementById('attractions-grid');
+            attractionsData.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'card-zoom bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-cream-200 transition-all duration-300 flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img 
+                                src="${item.image}" 
+                                onerror="this.src='https://placehold.co/800x600/0b4234/fbbf24?text=${encodeURIComponent(item.name)}'"
+                                alt="${item.name}" 
+                                class="card-img w-full h-full object-cover transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-forest-950/80 backdrop-blur-md text-amberGold-400 text-xs font-semibold border border-white/15">
+                                ${item.tag}
+                            </span>
+                            <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white text-xs">
+                                <span><i class="fa-regular fa-clock text-amberGold-400 mr-1"></i>${item.duration}</span>
+                                <span class="font-medium bg-white/15 backdrop-blur px-2.5 py-0.5 rounded-md">${item.highlight}</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl font-bold text-forest-950 group-hover:text-forest-700 transition-colors mb-2.5">
+                                ${item.name}
+                            </h3>
+                            <p class="text-gray-600 text-sm leading-relaxed line-clamp-3">
+                                ${item.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cream-100">
+                        <span class="text-xs font-medium text-forest-700">${item.level}</span>
+                        <button data-id="${item.id}" class="open-modal-btn inline-flex items-center gap-2 text-sm font-bold text-amberGold-600 hover:text-forest-900 transition-colors">
+                            <span>Xem chi tiết</span>
+                            <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
+                `;
+                attractionsGrid.appendChild(card);
+            });
+
+            // 2. XỬ LÝ MODAL CHI TIẾT ĐIỂM ĐẾN
+            const modal = document.getElementById('attraction-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalBookBtn = document.getElementById('modal-book-btn');
+
+            function openAttractionModal(id) {
+                const item = attractionsData.find(d => d.id === id);
+                if (!item) return;
+
+                document.getElementById('modal-img').src = item.image;
+                document.getElementById('modal-img').alt = item.name;
+                document.getElementById('modal-tag').textContent = item.tag;
+                document.getElementById('modal-title').textContent = item.name;
+                document.getElementById('modal-level').textContent = item.level;
+                document.getElementById('modal-duration').textContent = item.duration;
+                document.getElementById('modal-highlight').textContent = item.highlight;
+                document.getElementById('modal-desc').textContent = item.fullDesc;
+
+                const activitiesList = document.getElementById('modal-activities');
+                activitiesList.innerHTML = item.activities.map(act => `
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-circle-check text-forest-700 mt-1 text-xs"></i>
+                        <span>${act}</span>
+                    </li>
+                `).join('');
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeAttractionModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => openAttractionModal(btn.dataset.id));
+            });
+
+            closeModalBtn.addEventListener('click', closeAttractionModal);
+            modalBookBtn.addEventListener('click', closeAttractionModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeAttractionModal();
+            });
+
+            // 3. DỮ LIỆU & TRÌNH PHÁT VIDEO SHOWCASE
+            const videoPlaylistData = [
+                {
+                    id: 0,
+                    title: 'Ánh nắng xuyên qua vòm hang động nguyên sinh',
+                    badge: 'Kỳ quan Hang động',
+                    duration: '01:15 • HD',
+                    desc: 'Khoảnh khắc tia nắng mặt trời rọi xuống lòng hang sâu thẳm, tạo nên khung cảnh huyền ảo như chốn bồng lai tiên cảnh.',
+                    src: 'https://assets.mixkit.co/videos/preview/mixkit-sunlight-entering-a-dark-cave-41614-large.mp4',
+                    thumb: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80'
+                },
+                {
+                    id: 1,
+                    title: 'Dòng suối ngọc bích chảy giữa đại ngàn Trường Sơn',
+                    badge: 'Sông & Suối ngọc',
+                    duration: '00:48 • HD',
+                    desc: 'Làn nước xanh trong vắt uốn lượn qua những ghềnh đá rêu phong dưới tán rừng nhiệt đới cổ thụ hàng trăm năm tuổi.',
+                    src: 'https://assets.mixkit.co/videos/preview/mixkit-waterfall-in-forest-2213-large.mp4',
+                    thumb: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=400&q=80'
+                },
+                {
+                    id: 2,
+                    title: 'Bay trên những đỉnh núi đá vôi Karst hùng vĩ',
+                    badge: 'Toàn cảnh Di sản',
+                    duration: '00:55 • HD',
+                    desc: 'Góc nhìn từ trên cao bao quát thung lũng sương mù và những dãy núi đá vôi trùng điệp của Phong Nha - Kẻ Bàng.',
+                    src: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-green-mountains-covered-in-fog-41573-large.mp4',
+                    thumb: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=400&q=80'
+                },
+                {
+                    id: 3,
+                    title: 'Khám phá dòng sông ngầm bí ẩn trong lòng núi',
+                    badge: 'Thám hiểm Sông ngầm',
+                    duration: '01:05 • HD',
+                    desc: 'Hành trình xuôi theo dòng nước tĩnh lặng bên dưới những vòm đá vôi kỳ vĩ được kiến tạo qua hàng triệu năm.',
+                    src: 'https://assets.mixkit.co/videos/preview/mixkit-river-flowing-through-a-rocky-canyon-41608-large.mp4',
+                    thumb: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=400&q=80'
+                }
+            ];
+
+            const videoPlayer = document.getElementById('main-video-player');
+            const videoSource = document.getElementById('video-source');
+            const videoTitle = document.getElementById('video-title');
+            const videoBadge = document.getElementById('video-badge');
+            const videoDuration = document.getElementById('video-duration');
+            const videoDesc = document.getElementById('video-desc');
+            const playlistContainer = document.getElementById('video-playlist');
+            const togglePlayBtn = document.getElementById('toggle-play-btn');
+            const playBtnIcon = document.getElementById('play-btn-icon');
+            const playBtnText = document.getElementById('play-btn-text');
+
+            let currentVideoIndex = 0;
+
+            function renderPlaylist() {
+                playlistContainer.innerHTML = videoPlaylistData.map((vid, idx) => {
+                    const isActive = idx === currentVideoIndex;
+                    return `
+                        <button data-index="${idx}" class="playlist-item w-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3.5 ${isActive ? 'bg-forest-800/90 border-amberGold-400 shadow-lg' : 'bg-forest-900/50 border-white/10 hover:bg-forest-900 hover:border-white/25'}">
+                            <div class="relative w-24 h-16 rounded-xl overflow-hidden shrink-0">
+                                <img src="${vid.thumb}" alt="${vid.title}" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                                    <span class="w-7 h-7 rounded-full ${isActive ? 'bg-amberGold-500 text-forest-950' : 'bg-white/25 text-white'} flex items-center justify-center text-xs">
+                                        <i class="fa-solid fa-play ml-0.5"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[11px] font-semibold text-amberGold-400 block">${vid.badge}</span>
+                                <h5 class="text-sm font-semibold text-white line-clamp-2 leading-snug mt-0.5">${vid.title}</h5>
+                                <span class="text-[11px] text-cream-100/50 mt-1 block">${vid.duration}</span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.playlist-item').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = parseInt(btn.dataset.index, 10);
+                        selectVideo(idx);
+                    });
+                });
+            }
+
+            function selectVideo(idx) {
+                currentVideoIndex = idx;
+                const vid = videoPlaylistData[idx];
+                videoSource.src = vid.src;
+                videoPlayer.poster = vid.thumb;
+                videoPlayer.load();
+                videoPlayer.play().catch(() => {});
+
+                videoTitle.textContent = vid.title;
+                videoBadge.textContent = vid.badge;
+                videoDuration.innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${vid.duration}`;
+                videoDesc.textContent = vid.desc;
+                renderPlaylist();
+            }
+
+            togglePlayBtn.addEventListener('click', () => {
+                if (videoPlayer.paused) {
+                    videoPlayer.play();
+                } else {
+                    videoPlayer.pause();
+                }
+            });
+
+            videoPlayer.addEventListener('play', () => {
+                playBtnIcon.className = 'fa-solid fa-pause';
+                playBtnText.textContent = 'Tạm dừng';
+            });
+
+            videoPlayer.addEventListener('pause', () => {
+                playBtnIcon.className = 'fa-solid fa-play';
+                playBtnText.textContent = 'Phát Video';
+            });
+
+            renderPlaylist();
+
+            // 4. THƯ VIỆN HÌNH ẢNH (FILTER + LIGHTBOX)
+            const galleryData = [
+                {
+                    src: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85',
+                    category: 'cave',
+                    catLabel: 'Hang động',
+                    title: 'Tia nắng rọi xuống Hố Sụt Hang Sơn Đoòng',
+                    caption: 'Ánh sáng tự nhiên chiếu rọi vào lòng hang khổng lồ tạo nên khung cảnh siêu thực.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=85',
+                    category: 'river',
+                    catLabel: 'Sông & Suối',
+                    title: 'Dòng sông Son uốn lượn dưới chân núi đá vôi',
+                    caption: 'Con đường thủy huyết mạch đưa du khách tiến vào cửa Động Phong Nha.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85',
+                    category: 'cave',
+                    catLabel: 'Hang động',
+                    title: 'Vòm đá vôi và thạch nhũ kỳ vĩ trong lòng núi',
+                    caption: 'Những khối nhũ đá được bồi đắp qua hàng triệu năm kiến tạo địa chất.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1200&q=85',
+                    category: 'river',
+                    catLabel: 'Sông & Suối',
+                    title: 'Thác nước và dòng chảy xanh ngọc tại Suối Nước Moọc',
+                    caption: 'Làn nước mát lạnh 20°C tuôn trào từ mạch ngầm núi đá vôi.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=85',
+                    category: 'forest',
+                    catLabel: 'Rừng nguyên sinh',
+                    title: 'Cắm trại thám hiểm giữa đại ngàn Kẻ Bàng',
+                    caption: 'Trải nghiệm ngủ lều trong hang động và rừng nguyên sinh dưới bầu trời đầy sao.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=85',
+                    category: 'river',
+                    catLabel: 'Sông & Suối',
+                    title: 'Chèo thuyền Kayak trên dòng Sông Chày',
+                    caption: 'Sắc xanh ngọc bích đặc trưng của dòng sông bao quanh bởi vách đá dựng đứng.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85',
+                    category: 'forest',
+                    catLabel: 'Rừng nguyên sinh',
+                    title: 'Thảm thực vật nguyên sinh rậm rạp trên núi đá vôi',
+                    caption: 'Hệ sinh thái đa dạng bậc nhất Việt Nam với hàng nghìn loài động thực vật quý hiếm.'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=85',
+                    category: 'cave',
+                    catLabel: 'Hang động',
+                    title: 'Cửa hang sông ngầm huyền bí lúc bình minh',
+                    caption: 'Sự giao thoa giữa ánh sáng ban mai và bóng tối tĩnh mịch của thế giới ngầm.'
+                }
+            ];
+
+            const galleryGrid = document.getElementById('gallery-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            let filteredGallery = [...galleryData];
+            let currentLightboxIdx = 0;
+
+            function renderGallery(filter = 'all') {
+                filteredGallery = filter === 'all' 
+                    ? galleryData 
+                    : galleryData.filter(img => img.category === filter);
+
+                galleryGrid.innerHTML = filteredGallery.map((img, idx) => `
+                    <div data-idx="${idx}" class="gallery-card group relative rounded-2xl overflow-hidden aspect-[4/3] bg-forest-900 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                        <img 
+                            src="${img.src}" 
+                            onerror="this.src='https://placehold.co/600x450/062c22/fbbf24?text=Phong+Nha'"
+                            alt="${img.title}" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-5">
+                            <div class="flex justify-end">
+                                <span class="w-9 h-9 rounded-full bg-amberGold-500 text-forest-950 flex items-center justify-center text-sm shadow-lg">
+                                    <i class="fa-solid fa-expand"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amberGold-400 font-semibold">${img.catLabel}</span>
+                                <h4 class="font-serif text-white font-bold text-base leading-snug mt-0.5">${img.title}</h4>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.gallery-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        openLightbox(parseInt(card.dataset.idx, 10));
+                    });
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-forest-900', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-forest-900', 'border', 'border-cream-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-forest-900', 'border', 'border-cream-200');
+                    btn.classList.add('bg-forest-900', 'text-white', 'shadow-md');
+                    renderGallery(btn.dataset.filter);
+                });
+            });
+
+            // Lightbox Controls
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            function openLightbox(idx) {
+                currentLightboxIdx = idx;
+                updateLightboxContent();
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            function updateLightboxContent() {
+                const item = filteredGallery[currentLightboxIdx];
+                if (!item) return;
+                lightboxImg.src = item.src;
+                lightboxImg.alt = item.title;
+                lightboxTitle.textContent = item.title;
+                lightboxCaption.textContent = item.caption;
+            }
+
+            document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
+            document.getElementById('prev-img-btn').addEventListener('click', () => {
+                currentLightboxIdx = (currentLightboxIdx - 1 + filteredGallery.length) % filteredGallery.length;
+                updateLightboxContent();
+            });
+            document.getElementById('next-img-btn').addEventListener('click', () => {
+                currentLightboxIdx = (currentLightboxIdx + 1) % filteredGallery.length;
+                updateLightboxContent();
+            });
+
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+
+            // Phím Esc và mũi tên cho Modal & Lightbox
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAttractionModal();
+                    closeLightbox();
+                }
+                if (!lightboxModal.classList.contains('hidden')) {
+                    if (e.key === 'ArrowLeft') document.getElementById('prev-img-btn').click();
+                    if (e.key === 'ArrowRight') document.getElementById('next-img-btn').click();
+                }
+            });
+
+            renderGallery('all');
+
+            // 5. THANH ĐIỀU HƯỚNG CỐ ĐỊNH & MOBILE MENU
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('glass-nav', 'py-3');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.remove('glass-nav', 'py-3');
+                    navbar.classList.add('py-4');
+                }
+            });
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 6. XỬ LÝ FORM ĐĂNG KÝ TƯ VẤN TOUR
+            const bookingForm = document.getElementById('booking-form');
+            const bookingSuccess = document.getElementById('booking-success');
+            const bookingSuccessMsg = document.getElementById('booking-success-msg');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('fullname').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const tour = document.getElementById('tour-type').value;
+                const guests = document.getElementById('guests').value;
+
+                bookingSuccessMsg.textContent = `Cảm ơn ${name}! Yêu cầu tư vấn "${tour}" (${guests}) của bạn đã được ghi nhận. Chuyên viên sẽ gọi qua số ${phone} trong ít phút nữa.`;
+                bookingSuccess.classList.remove('hidden');
+                bookingForm.reset();
+
+                setTimeout(() => {
+                    bookingSuccess.classList.add('hidden');
+                }, 10000);
+            });
+        });
+    </script>
+</body>
+</html>
